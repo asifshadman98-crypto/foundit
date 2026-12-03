@@ -1,0 +1,19 @@
+# Course guidelines file kept out of the submission repo (remove this line to track it)
+Web Application Final Project Guidelines.md
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Runtime uploads and auto-created SQLite database stay out of version control
+uploads/items/*
+!uploads/items/*.svg
+storage/*.sqlite
+storage/*.sqlite-*
+storage/*.lock

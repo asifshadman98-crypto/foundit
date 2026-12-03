@@ -1,0 +1,15 @@
+.git/
+.gitignore
+.editorconfig
+.gitattributes
+docs/
+tests/
+storage/*.sqlite
+storage/*.sqlite-*
+storage/*.lock
+uploads/items/*
+!uploads/items/*.svg
+Web Application Final Project Guidelines.md
+AI_LOG.md
+dbdiagram.dbml
+README.md

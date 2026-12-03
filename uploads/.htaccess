@@ -1,0 +1,7 @@
+# uploads/ — static images only. Never let anything execute here.
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phps|phar)$">
+    Require all denied
+</FilesMatch>
+
+# Don't list directory contents
+Options -Indexes

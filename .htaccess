@@ -1,0 +1,13 @@
+# FoundIt — Apache config
+# NOTE: if the app lives in a subfolder (e.g. htdocs/foundit), change the
+# ErrorDocument path below to /foundit/404.php
+
+ErrorDocument 404 /404.php
+
+# Don't list directory contents anywhere
+Options -Indexes
+
+# Never serve dotfiles or raw database/SQL files
+<FilesMatch "(^\.|\.(?:sqlite|sqlite3|db|sql|lock)$)">
+    Require all denied
+</FilesMatch>

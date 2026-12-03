@@ -1,0 +1,7 @@
+# Normalize line endings in the repo; working-copy behavior is left to git's core.autocrlf.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary

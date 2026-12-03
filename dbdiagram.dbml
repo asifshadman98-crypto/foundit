@@ -1,0 +1,64 @@
+// FoundIt — database schema for dbdiagram.io
+// Paste this at https://dbdiagram.io and export the ER diagram (PNG/PDF).
+
+Table users {
+  id int [pk, increment]
+  name varchar(80) [not null]
+  email varchar(120) [not null, unique]
+  password_hash varchar(255) [not null]
+  role enum('student','admin') [default: 'student']
+  theme enum('light','dark') [default: 'light']
+  created_at timestamp [default: `now()`]
+}
+
+Table categories {
+  id int [pk, increment]
+  name varchar(50) [not null, unique]
+}
+
+Table items {
+  id int [pk, increment]
+  user_id int [not null, ref: > users.id, onDelete: cascade]
+  category_id int [not null, ref: > categories.id]
+  type enum('lost','found') [not null]
+  title varchar(120) [not null]
+  description text [not null]
+  photo varchar(255) [null, note: 'filename inside uploads/items/']
+  location varchar(120) [not null]
+  item_date date [not null]
+  status enum('open','claimed','handed_over') [default: 'open']
+  handed_over_at timestamp [null, note: 'set when admin confirms hand-over']
+  proof_question varchar(255) [null, note: 'found items only']
+  proof_answer varchar(255) [null, note: 'private — owner/admin only']
+  created_at timestamp [default: `now()`]
+
+  indexes {
+    (type, status)
+    category_id
+  }
+}
+
+Table claims {
+  id int [pk, increment]
+  item_id int [not null, ref: > items.id, onDelete: cascade]
+  claimant_id int [not null, ref: > users.id, onDelete: cascade]
+  proof_answer varchar(255) [not null, note: 'claimant\'s answer to the proof question']
+  message text [null]
+  status enum('pending','verified','approved','rejected') [default: 'pending']
+  created_at timestamp [default: `now()`]
+
+  indexes {
+    (item_id, claimant_id) [unique]
+  }
+}
+
+Table login_attempts {
+  id int [pk, increment]
+  email varchar(120) [not null]
+  ip varchar(45) [not null]
+  attempted_at timestamp [default: `now()`]
+
+  indexes {
+    (email, ip, attempted_at)
+  }
+}

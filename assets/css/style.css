@@ -1,0 +1,185 @@
+/* ============================================================
+   FoundIt — custom styles on top of Bootstrap 5.3
+   ============================================================ */
+
+:root {
+  --fi-primary: #2563eb;
+  --fi-primary-dark: #1e40af;
+}
+
+/* ---------- navbar (night mode) ---------- */
+.navbar-fi {
+  background: linear-gradient(90deg, #0b1220, #111c33);
+}
+.navbar-fi .navbar-brand,
+.navbar-fi .nav-link {
+  color: #fff;
+}
+.navbar-fi .nav-link:hover,
+.navbar-fi .nav-link:focus {
+  color: rgba(255, 255, 255, 0.85);
+}
+.navbar-fi .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5);
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+.badge-brand {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.btn-fi {
+  background: var(--fi-primary);
+  border-color: var(--fi-primary);
+  color: #fff;
+}
+.btn-fi:hover,
+.btn-fi:focus {
+  background: var(--fi-primary-dark);
+  border-color: var(--fi-primary-dark);
+  color: #fff;
+}
+.btn-outline-fi {
+  border-color: var(--fi-primary);
+  color: var(--fi-primary);
+}
+.btn-outline-fi:hover {
+  background: var(--fi-primary);
+  color: #fff;
+}
+
+/* ---------- hero (night mode) ---------- */
+.hero-fi {
+  background: linear-gradient(135deg, #0b1220, #172554);
+  color: #fff;
+  border-radius: 1rem;
+}
+.hero-fi .lead-text {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- item cards ---------- */
+.item-card {
+  border: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.item-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
+}
+.item-photo {
+  height: 180px;
+  width: 100%;
+  object-fit: cover;
+}
+.item-photo-empty {
+  background: repeating-linear-gradient(45deg, #f1f5f9, #f1f5f9 12px, #e2e8f0 12px, #e2e8f0 24px);
+}
+
+/* ---------- badges: LOST red, FOUND green, CLAIMED amber, HANDED gray ---------- */
+.badge-type-found {
+  background: #16a34a;
+  color: #fff;
+}
+.badge-type-lost {
+  background: #dc2626;
+  color: #fff;
+}
+.badge-status-claimed {
+  background: #f59e0b;
+  color: #111;
+}
+.badge-status-handed {
+  background: #6b7280;
+  color: #fff;
+}
+.badge-status-open {
+  background: #0ea5e9;
+  color: #fff;
+}
+.badge-cat {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+/* ---------- step cards (home) ---------- */
+.step-num {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--fi-primary);
+  color: #fff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- stat cards (admin) ---------- */
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.chart-box {
+  position: relative;
+  height: 240px;
+}
+
+/* ---------- footer (night mode) ---------- */
+.footer-fi {
+  background: #0d1522;
+  border-top: 1px solid #1f2937;
+}
+
+/* ---------- claims panel ---------- */
+.claim-row {
+  border-left: 3px solid var(--bs-border-color, #dee2e6);
+}
+.claim-row.claim-verified {
+  border-left-color: #16a34a;
+}
+.claim-row.claim-pending {
+  border-left-color: #f59e0b;
+}
+.claim-row.claim-approved {
+  border-left-color: #0ea5e9;
+}
+.claim-row.claim-rejected {
+  border-left-color: #dc2626;
+}
+
+/* ---------- flash stack ---------- */
+.flash-stack .alert {
+  max-width: 720px;
+  margin: 0 auto 0.6rem auto;
+}
+
+/* ---------- night-mode polish (the app ships dark only) ---------- */
+.item-photo-empty {
+  background: repeating-linear-gradient(45deg, #1f2937, #1f2937 12px, #111827 12px, #111827 24px);
+}
+.badge-cat {
+  background: #312e81;
+  color: #e0e7ff;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 575.98px) {
+  .hero-fi {
+    border-radius: 0.75rem;
+  }
+  .hero-fi h1 {
+    font-size: 1.65rem;
+  }
+  .item-photo {
+    height: 150px;
+  }
+  .stat-card .stat-value {
+    font-size: 1.5rem;
+  }
+  .btn {
+    --bs-btn-padding-y: 0.45rem;
+  }
+}
