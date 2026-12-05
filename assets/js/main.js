@@ -14,6 +14,13 @@
     return meta ? meta.getAttribute('content') : '';
   }
 
+  function appUrl(path) {
+    if (/^https?:\/\//i.test(path)) return path;
+    var meta = document.querySelector('meta[name="base-url"]');
+    var base = meta ? meta.getAttribute('content') : '/';
+    return base.replace(/\/+$/, '') + '/' + String(path || '').replace(/^\/+/, '');
+  }
+
   function showToast(message, type) {
     var stack = document.getElementById('toastStack');
     if (!stack) { alert(message); return; }
@@ -48,7 +55,7 @@
   }
 
   function postJSON(url, data) {
-    return fetch(url, {
+    return fetch(appUrl(url), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -249,6 +256,10 @@
               row.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
               var done = row.querySelector('[data-handover-done]');
               if (done) done.classList.remove('d-none');
+            }
+            var stat = document.getElementById('stat-handovers');
+            if (stat) {
+              stat.textContent = String((parseInt(stat.textContent, 10) || 0) + 1);
             }
           }).catch(function () {
             setBtnLoading(btn, false);

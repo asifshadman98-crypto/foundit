@@ -19,6 +19,7 @@ $isLoggedIn = $user !== null;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title) ?> · FoundIt</title>
 <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
+<meta name="base-url" content="<?= e(base_url()) ?>">
 <meta name="description" content="FoundIt — the campus lost &amp; found portal. Report lost items, post found items, prove ownership and get things back.">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= e(base_url('assets/css/style.css')) ?>" rel="stylesheet">
